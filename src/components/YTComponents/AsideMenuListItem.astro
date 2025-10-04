@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+}
+
+const { title, href } = Astro.props;
+---
+
+<li>
+  <a
+    href={href}
+    class={`${href != undefined ? "hover:bg-[#ffffff1a] cursor-pointer" : "cursor-default"} rounded-[10px] py-2 px-3 flex justify-start gap-6 items-center text-sm font-semibold`}
+  >
+    <slot name="StartIcon" />
+    <p>{title}</p>
+    <slot name="EndIcon" />
+  </a>
+</li>

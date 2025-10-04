@@ -1,0 +1,106 @@
+---
+import NavContent from "@/components/NavContent.astro";
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import ReactiveAsideMenu from "@/components/YTComponents/ReactiveAsideMenu";
+import AsideMenuContent from "@/components/YTComponents/AsideMenuContent.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <nav class="fixed h-14 w-full top-0 px-4 z-50">
+      <NavContent />
+    </nav>
+
+      <slot />
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0f0f0f;
+    color: white;
+    font-family: "CirularStd", system-ui, sans-serif;
+  }
+  .customscroll:hover {
+  }
+  .customscroll:hover::-webkit-scrollbar-thumb {
+    background-color: #9e9e9e;
+  }
+
+  .customscroll::-webkit-scrollbar {
+    background-color: transparent;
+    width: 6px;
+  }
+  .customscroll::-webkit-scrollbar-thumb {
+    border-radius: 30px;
+  }
+
+  #app {
+    display: grid;
+    grid-template-areas:
+      "aside main main"
+      "player player player";
+    grid-template-columns: 350px 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  @font-face {
+    font-family: "CircularStd";
+    src: url("/fonts/CircularStd-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "CircularStd";
+    src: url("/fonts/CircularStd-Book.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "CircularStd";
+    src: url("/fonts/CircularStd-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "CircularStd";
+    src: url("/fonts/CircularStd-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "CircularStd";
+    src: url("/fonts/CircularStd-Black.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>

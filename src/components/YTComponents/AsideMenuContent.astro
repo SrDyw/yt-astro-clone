@@ -1,0 +1,85 @@
+---
+import HomeFilled from "@/icons/HomeFilled.astro";
+import AsideMenuSection from "@/components/YTComponents/AsideMenuSection.astro";
+import AsideMenuListItem from "@/components/YTComponents/AsideMenuListItem.astro";
+import { menuSections, menuSections2 } from "@/config/menuSection";
+import { subscriptions } from "@/config/youtubersSubscriptions";
+import ArrowRightIcon from "@/icons/YTArrowRight.astro";
+import Icon from "@/components/YTComponents/Icon.astro";
+import Avatar from "./Avatar.astro";
+---
+
+<div class="w-[240px] p-3">
+  {
+    menuSections.map((section, index) => (
+      <AsideMenuSection key={index}>
+        <ul class="w-full">
+          {section.items.map((item, itemIndex) => {
+            const { StartIcon, EndIcon } = item;
+            return (
+              <AsideMenuListItem title={item.title} href={item.href}>
+                {StartIcon && (
+                  <Fragment slot="StartIcon">
+                    <div class={item.iconClass}>
+                      <StartIcon />
+                    </div>
+                  </Fragment>
+                )}
+                {EndIcon && (
+                  <Fragment slot="EndIcon">
+                    <div class={item.iconClass}>
+                      <EndIcon />
+                    </div>
+                  </Fragment>
+                )}
+              </AsideMenuListItem>
+            );
+          })}
+        </ul>
+      </AsideMenuSection>
+    ))
+  }
+  <AsideMenuSection>
+    <AsideMenuListItem title="Subscriptions" href="">
+      <Fragment slot={"EndIcon"}>
+        <Icon>
+          <ArrowRightIcon />
+        </Icon>
+      </Fragment>
+    </AsideMenuListItem>
+    {
+      subscriptions.map((subscription) => (
+        <AsideMenuListItem title={subscription.name} href={subscription.url}>
+          <Fragment slot={"StartIcon"}>
+            <Avatar
+              imageUrl={subscription.thumbnail}
+              fallback={subscription.name}
+            />
+          </Fragment>
+        </AsideMenuListItem>
+      ))
+    }
+  </AsideMenuSection>
+  {
+    menuSections2.map((section) => (
+      <AsideMenuSection>
+        {section.items.map((item) => {
+          const { StartIcon } = item;
+          return (
+            <AsideMenuListItem title={item.title} href={item.href}>
+              {StartIcon && (
+                <Fragment slot={"StartIcon"}>
+                  <Icon>
+                    <StartIcon />
+                  </Icon>
+                </Fragment>
+              )}
+            </AsideMenuListItem>
+          );
+        })}
+      </AsideMenuSection>
+    ))
+  }
+  <p class="text-[13px] font-semibold opacity-75 px-3">About Press Copyright Contact us Creators Advertise Developers</p>
+  <p class="text-[13px] font-semibold opacity-75 px-3 pt-3">TermsPrivacyPolicy & SafetyHow YouTube worksTest new features</p>
+</div>

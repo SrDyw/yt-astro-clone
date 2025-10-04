@@ -1,0 +1,24 @@
+---
+interface Props {
+  imageUrl?: string;
+  fallback?: string;
+  size?: string;
+  transitionName?: string
+}
+
+const { imageUrl, fallback, size = "6", transitionName = Math.random() + ""} = Astro.props;
+
+const avatarCharacter = fallback?.charAt(0);
+---
+
+<div class={`size-6 bg-red-400 rounded-full overflow-hidden flex justify-center items-center`} transition:name={transitionName}>
+  {
+    imageUrl ? (
+      <picture class="object-cover size-full">
+        <img alt={`Avatar thumbnail `} src={imageUrl} />
+      </picture>
+    ) : (
+      <p class="text-center">{avatarCharacter}</p>
+    )
+  }
+</div>

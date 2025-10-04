@@ -1,0 +1,44 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import NavContent from "@/components/NavContent.astro";
+import AsideMenuContent from "@/components/YTComponents/AsideMenuContent.astro";
+import ReactiveAsideMenu from "@/components/YTComponents/ReactiveAsideMenu";
+import YTNoInternet from "@/icons/YTNoInternet.astro";
+import Icon from "@/components/YTComponents/Icon.astro";
+import MainContent from "@/components/YTComponents/MainContent.astro";
+import FeedbacksButtonsGroups from "@/components/YTComponents/FeedbacksButtonsGroups";
+import BarsTest from "@/icons/BarsTest.astro";
+import SVGComponent from "@/icons/SvgComponent";
+---
+
+<Layout title="YouTube">
+  <div class="flex app-content absolute mt-14 w-full">
+    <aside class="shrink-0 overflow-y-scroll customscroll z-20">
+      <ReactiveAsideMenu client:load>
+        <AsideMenuContent />
+      </ReactiveAsideMenu>
+    </aside>
+    <main
+      class="w-[100%] overflow-y-scroll customscroll translate-y-[-56px] main-content px-2"
+    >
+      <div
+        class="backdrop-blur-2xl h-28 w-full z-10 sticky top-0 blur-pannel bg-[#0f0f0f97]"
+      >
+        <div class="w-full h-8 absolute bottom-[10px] bg-transparent z-20">
+          <FeedbacksButtonsGroups />
+        </div>
+      </div>
+      <div class="mt-8">
+        <MainContent />
+      </div>
+    </main>
+  </div>
+
+  <div class="iron-selector fixed"></div>
+</Layout>
+
+<style>
+  .blur-pannel {
+    width: calc(100% - 20px);
+  }
+</style>

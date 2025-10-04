@@ -1,0 +1,13 @@
+---
+interface Props {
+  count: number;
+  className?: string;
+}
+
+const { count, className } = Astro.props;
+---
+
+<!-- <div class={`${className}`}> -->
+<div class={className}>
+  {Array.from({ length: count }).map((_, index) => <slot />)}
+</div>

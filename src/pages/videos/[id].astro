@@ -1,0 +1,70 @@
+---
+import Avatar from "@/components/YTComponents/Avatar.astro";
+import AvatarMd from "@/components/YTComponents/AvatarMd.astro";
+import Paper from "@/components/YTComponents/Paper.astro";
+import VerticalSpacer from "@/components/YTComponents/VerticalSpacer.astro";
+import Layout from "@/layouts/Layout.astro";
+import videos from "@/mocks/videos";
+
+const { id } = Astro.params;
+
+const target = videos.find((x) => x.id === id);
+const videoUrl = `/${target?.creator.channel}/${target?.title}.mp4`;
+---
+
+<Layout title="Videos">
+  <div
+    class="backdrop-blur-2xl h-14 w-full z-10 fixed top-0 blur-pannel bg-[#0f0f0f97]"
+  >
+  </div>
+  <div class="mt-14 flex justify-center w-full px-24 relative">
+    <div class="video-content w-full p-6">
+      <!-- VIDEO CONTENT -->
+      <div
+        class="bg-[#272727] w-full aspect-video relative rounded-2xl overflow-hidden"
+        transition:name={`video ${target?.id} box`}
+      >
+        <picture class="object-fill size-full">
+          <img src={target?.thumbnail} />
+        </picture>
+      </div>
+
+      <!-- <video src={videoUrl} controls></video> -->
+      <!-- VIDEO OVERVIEW -->
+
+      <h1 class="text-2xl mt-3 font-semibold">
+        <span transition:name={`video ${target?.id} title`}>
+          {target?.title}
+        </span>
+      </h1>
+      <div class="flex mt-2 gap-3 items-center">
+        <AvatarMd
+          transitionName={`video ${id} avatar`}
+          imageUrl={target?.creator.avatarUrl}
+          fallback={target?.creator.channel}
+        />
+        <div class="flex flex-col justify-between">
+          <p class="font-semibold">
+            <span transition:name={`video ${target?.id} channel`}>
+              {target?.creator.channel}
+            </span>
+          </p>
+          <span class="text-[#aaa] text-[0.9rem]"
+            >{target?.creator.susbcribers} subscribers</span
+          >
+        </div>
+      </div>
+      <VerticalSpacer/>
+      <Paper transitionName={`video ${target?.id} paper`}>
+        <p>
+          <span transition:name={`video ${target?.id} views`}>
+            {target?.views} views • {target?.date}
+          </span>
+        </p>
+      </Paper>
+    </div>
+    <div class="side-content min-w-[426px] w-[426px] h-96 pt-6 pr-6">
+      <div class="size-full bg-red-400"></div>
+    </div>
+  </div>
+</Layout>

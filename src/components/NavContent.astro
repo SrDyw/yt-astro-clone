@@ -1,0 +1,77 @@
+---
+import Bars from "@/icons/Bars.astro";
+import Plus from "@/icons/Plus.astro";
+import Search from "@/icons/SearchYT.astro";
+import NotificationIcon from "@/icons/Notification.astro";
+import YTIcon from "@/icons/YTIcon.astro";
+import Avatar from "./YTComponents/Avatar.astro";
+import AsideMenuTrigger from "./YTComponents/AsideMenuTrigger";
+import Icon from "@/components/YTComponents/Icon.astro";
+import Mic from "@/icons/Mic.astro";
+---
+
+<div class="w-full h-full flex justify-between items-center gap-4">
+  <div class="nav-left flex gap-4 items-center">
+    <AsideMenuTrigger client:load />
+    <a id="yt-icon" class="scale-100" href="/">
+      <YTIcon />
+    </a>
+  </div>
+
+  <div class="nav-center flex gap-4 items-center">
+    <div class="flex h-[38px]">
+      <input
+        type="text"
+        class="search-input py-1 px-4 w-[536px]"
+        placeholder="Search..."
+      />
+      <button class="btn-search">
+        <Search />
+      </button>
+    </div>
+    <button class="size-10 bg-[#272727] rounded-full flex justify-center items-center">
+      <Icon>
+        <Mic />
+      </Icon>
+    </button>
+  </div>
+  <div class="nav-right flex gap-4 items-center">
+    <button
+      class="flex justify-start items-center gap-1 rounded-full h-9 bg-[#282828] pl-2 pr-4 hover:bg-[#3f3f3f]"
+    >
+      <div class="p-1 scale-[0.9]">
+        <Plus />
+      </div>
+      Create
+    </button>
+    <div class="scale-[1]">
+      <NotificationIcon />
+    </div>
+    <button class="">
+      <Avatar fallback="SrMDK" transitionName="avatar srmdk" />
+    </button>
+  </div>
+</div>
+
+<style>
+  .search-input {
+    outline: none;
+    border: 1px solid #ffffff28;
+    border-top-left-radius: 100px;
+    border-bottom-left-radius: 100px;
+  }
+
+  .search-input:focus {
+    border: 1px solid #1c62b9;
+  }
+
+  .btn-search {
+    border-top-right-radius: 100px;
+    border-bottom-right-radius: 100px;
+    background-color: #ffffff11;
+    border: 1px solid #ffffff28;
+    border-left: transparent;
+    padding: 6px;
+    width: 64px;
+  }
+</style>

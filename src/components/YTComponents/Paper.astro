@@ -1,0 +1,10 @@
+---
+interface Props {
+  transitionName?: string;
+}
+const { transitionName = "random transition" + Math.random() } = Astro.props;
+---
+
+<div class="bg-[#282727] p-2 w-full rounded-2xl" transition:name={transitionName}>
+  <slot />
+</div>
