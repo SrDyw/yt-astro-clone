@@ -1,0 +1,12 @@
+---
+interface Props {
+  views: string;
+  date: string;
+}
+
+const { views, date } = Astro.props;
+---
+
+<span>
+  {views} views • {date}
+</span>

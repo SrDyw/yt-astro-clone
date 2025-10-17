@@ -29,9 +29,6 @@ import SVGComponent from "@/icons/SvgComponent";
             <picture class="object-fill size-full">
               <img src={videoData.thumbnail} />
             </picture>
-            <div class="w-full h-24 absolute top-[50%] -z-10 opacity-0">
-              <Paper transitionName={`video ${videoData.id} paper`} />
-            </div>
           </div>
           <div class="mt-2 flex justify-between">
             <div class="flex">
@@ -53,7 +50,7 @@ import SVGComponent from "@/icons/SvgComponent";
                     {videoData.creator.channel}
                   </p>
                   <p transition:name={`video ${videoData.id} views`}>
-                    {videoData.views} views • {videoData.date}
+                    {videoData.statistics.views} views • {videoData.date}
                   </p>
                 </div>
               </div>

@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title?: string;
+  className?: string
+}
+
+const { title, className } = Astro.props;
+---
+
+<button
+  class={`flex justify-start items-center gap-2 rounded-full p-2 bg-[#282828] hover:bg-[#3f3f3f] ${className}`}
+>
+  <Icon>
+    <slot name="startIcon" />
+  </Icon>
+  {title != null ? <span class="pr-2">{title}</span> : <></>}
+</button>
