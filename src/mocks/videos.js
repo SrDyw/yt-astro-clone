@@ -12,7 +12,7 @@ export default [
     },
     statistics: {
       views: "12k",
-      likes: "1k",
+      likes: "10.2k",
       dislikes: "54"
     },
     date: "12 days ago",

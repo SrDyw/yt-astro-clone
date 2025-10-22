@@ -73,7 +73,7 @@ const feedbackVideos = videos.filter(x => x.id != id);
         <div class="flex justify-center items-center gap-2">
           <div class="button-group flex items-center rounded-full bg-[#2a2827]">
             <button
-              class="rounded-l-full p-2 gap-2 flex justify-center items-center bg-[#2a2827]"
+              class="rounded-l-full p-2 gap-2 flex justify-center items-center bg-[#2a2827] bt-group-item"
             >
               <div class="scale-[0.9]">
                 <Icon>
@@ -86,7 +86,7 @@ const feedbackVideos = videos.filter(x => x.id != id);
             </button>
             <span class="w-[1px] h-[30px] bg-[#555352]"></span>
             <button
-              class="rounded-r-full px-4 py-2 gap-2 flex justify-center items-center bg-[#2a2827]"
+              class="rounded-r-full px-4 py-2 gap-2 flex justify-center items-center bg-[#2a2827] bt-group-item"
             >
               <Icon>
                 <YTDislike />
@@ -121,6 +121,7 @@ const feedbackVideos = videos.filter(x => x.id != id);
           </p>
         </div>
       </Paper>
+      <h1 class="text-7xl">coso</h1>
     </div>
     <div class="side-content min-w-[426px] w-[426px] h-96 pt-6 pr-6 overflow-hidden">
       <div class="my-8">
@@ -147,4 +148,11 @@ const feedbackVideos = videos.filter(x => x.id != id);
       </div>
     </div>
   </div>
+
+  <style>
+    .bt-group-item:hover {
+      border: 1px solid #ffffff16;
+      background-color: #3f3f3f;
+    }
+  </style>
 </Layout>
